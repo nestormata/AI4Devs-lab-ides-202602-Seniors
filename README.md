@@ -68,6 +68,17 @@ npm start
 
 The backend server will be running at http://localhost:3010, and the frontend will be available at http://localhost:3000.
 
+## Candidate intake MVP
+
+- The backend now exposes `POST /candidates` for manual candidate creation.
+- The backend also exposes `GET /candidates`, `GET /candidates/:id`, and `PATCH /candidates/:id` for dashboard listing, detail, and editing flows.
+- The backend allows the local frontend origin `http://localhost:3000` through CORS for development.
+- Candidate email addresses are unique.
+- CV uploads are optional and currently accept PDF or DOCX files only.
+- Uploaded CV files are stored locally under `backend/uploads/cvs/` and only file reference metadata is saved in PostgreSQL.
+- The frontend can target a different backend base URL with `REACT_APP_API_BASE_URL`. If unset, it uses `http://localhost:3010`.
+- The dashboard now lists current candidates, supports opening a detail view, and supports editing an existing candidate in place.
+
 ## Docker y PostgreSQL
 
 This project uses Docker to run a PostgreSQL database. Here's how to get it up and running:
@@ -88,6 +99,14 @@ To access the PostgreSQL database, you can use any PostgreSQL client with the fo
  - Database: mydatabase
 
 Please replace User, Password, and Database with the actual user, password, and database name specified in your .env file.
+
+Before running the candidate intake flow locally, make sure the database container is running and the Prisma schema has been applied:
+
+```sh
+docker compose up -d db
+cd backend
+npx prisma migrate dev
+```
 
 To stop the Docker container, run the following command:
 ```
@@ -164,6 +183,17 @@ npm start
 
 El servidor backend estará corriendo en http://localhost:3010 y el frontend estará disponible en http://localhost:3000.
 
+## MVP de alta de candidatos
+
+- El backend ahora expone `POST /candidates` para el alta manual de candidatos.
+- El backend tambien expone `GET /candidates`, `GET /candidates/:id` y `PATCH /candidates/:id` para los flujos de listado, detalle y edicion desde el dashboard.
+- El backend permite por CORS el origen local del frontend `http://localhost:3000` para desarrollo.
+- El correo del candidato es único.
+- La carga del CV es opcional y por ahora solo acepta archivos PDF o DOCX.
+- Los CV se guardan localmente en `backend/uploads/cvs/` y en PostgreSQL solo se persisten los metadatos y la referencia del archivo.
+- El frontend puede apuntar a otra URL base del backend usando `REACT_APP_API_BASE_URL`. Si no se define, usa `http://localhost:3010`.
+- El dashboard ahora lista candidatos existentes, permite abrir el detalle y permite editar candidatos desde la propia aplicacion.
+
 ## Docker y PostgreSQL
 
 Este proyecto usa Docker para ejecutar una base de datos PostgreSQL. Así es cómo ponerlo en marcha:
@@ -184,6 +214,14 @@ Para acceder a la base de datos PostgreSQL, puedes usar cualquier cliente Postgr
  - Database: mydatabase
 
 Por favor, reemplaza User, Password y Database con el usuario, la contraseña y el nombre de la base de datos reales especificados en tu archivo .env.
+
+Antes de probar localmente el flujo de alta de candidatos, asegúrate de tener el contenedor de base de datos activo y el esquema Prisma aplicado:
+
+```sh
+docker compose up -d db
+cd backend
+npx prisma migrate dev
+```
 
 Para detener el contenedor Docker, ejecuta el siguiente comando:
 ```

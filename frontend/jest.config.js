@@ -1,5 +1,10 @@
 module.exports = {
   roots: ['<rootDir>/src/tests/'],
+  testEnvironment: 'jsdom',
+  setupFilesAfterEnv: ['<rootDir>/src/setupTests.ts'],
+  moduleNameMapper: {
+    '\\.(css|less|scss|sass)$': '<rootDir>/src/styleMock.ts',
+  },
   transform: {
     '^.+\\.tsx?$': 'ts-jest',
   },
